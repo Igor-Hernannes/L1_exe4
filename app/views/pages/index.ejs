@@ -4,31 +4,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista 1 Exercício 4</title>
+
+    <style>
+
+        .erro{
+            border: 2px solid red;
+        }
+
+        .msgErro{
+            color: red;
+        }
+
+    </style>
+
 </head>
 <body>
- 
-    <form action="/media" method="post">
- 
-        <label for="nota">Digite suas notas:</label> <br>
-        <input type="text" name="nota1" id="nota1" value="<%= valores.nota1 %>"> <br>
-        <input type="text" name="nota2" id="nota2" value="<%= valores.nota2 %>"> <br>
-        <button type="submit">Enviar</button>
- 
-    </form>
+
     <%
- 
-        if(retorno){
-            %>
-            <h2><%= retorno.conceito %></h2>
-            <%
-        }else{
-            %>
-            <h2>Não temos retorno</h2>
-            <%
+
+        let erroNota1 = "";
+        let msgErroNota1 = "";
+
+        let erroNota2 = "";
+        let msgErroNota2 = "";
+
+        if(erros){
+
+            erros.forEach(function(item){
+
+                if(item.path == "nota1"){
+                    erroNota1 = "erro";
+                    msgErroNota1 = item.msg;
+                }
+
+                if(item.path == "nota2"){
+                    erroNota2 = "erro";
+                    msgErroNota2 = item.msg;
+                }
+
+            });
+
         }
- 
- 
+
     %>
- 
+
+    <form action="/media" method="post">
+
+        <label for="nota1">Digite suas notas:</label><br>
+
+        <input
+            type="text"
+            name="nota1"
+            id="nota1"
+            value="<%= valores.nota1 %>"
+            class="<%= erroNota1 %>"
+        >
+
+        <span class="msgErro">
+            <%= msgErroNota1 %>
+        </span>
+
+        <br><br>
+
+        <input
+            type="text"
+            name="nota2"
+            id="nota2"
+            value="<%= valores.nota2 %>"
+            class="<%= erroNota2 %>"
+        >
+
+        <span class="msgErro">
+            <%= msgErroNota2 %>
+        </span>
+
+        <br><br>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <% if(retorno){ %>
+
+        <h2><%= retorno.conceito %></h2>
+
+    <% } else { %>
+
+        <h2>Não temos retorno</h2>
+
+    <% } %>
+
 </body>
 </html>
